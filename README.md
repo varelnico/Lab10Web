@@ -1,6 +1,6 @@
 # Lab10 - PHP OOP DAN FRAMEWORK MODULAR
-## Nama : Fadhil Syafiq Abdullah
-## NIM : 312510161
+## Nama : Varel Nico Ramadhan
+## NIM : 312510156
 ## Kelas : I251B
 ## Mata Kuliah : Pemrograman Web
 
