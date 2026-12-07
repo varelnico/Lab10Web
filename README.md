@@ -151,17 +151,26 @@ Password akun uji dibuat sendiri saat registrasi dan tidak dicantumkan di reposi
 - Output ditampilkan dengan `htmlspecialchars()`.
 
 ## Screenshot
-Simpan screenshot di folder `images/` lalu pastikan nama file sesuai:
 
+## Struktur Direktori :
 ![Struktur direktori](images/p11-struktur.png)
+## Registrasi :
 ![Registrasi](images/p11-registrasi.png)
+## Hash password di database :
 ![Hash password di database](images/p11-hash.png)
+## Login :
 ![Login](images/p11-login.png)
+## Dashboard :
 ![Dashboard](images/p11-dashboard.png)
+## Logout :
 ![Logout](images/p11-logout.png)
+## Akses tanpa login :
 ![Akses tanpa login](images/p11-tanpa-login.png)
+## Pengujian Role :
 ![Pengujian role](images/p11-unrole.png)
+## Role Diubah : 
 ![role diubah](images/p11-role.png)
+## Kelola Role :
 ![kelola role](images/p11-kelola.png)
 
 ## Kendala dan Solusi
