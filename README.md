@@ -1,179 +1,195 @@
-# Lab11 - PHP OOP DAN FRAMEWORK MODULAR
 ## Nama : Varel Nico Ramadhan
 ## NIM : 312510156
 ## Kelas : I251B
 ## Mata Kuliah : Pemrograman Web
-
-### 1. Class dan Object
-
-Latihan ini membuat class Mahasiswa dengan property NIM, nama, dan program studi. Constructor digunakan untuk mengisi data mahasiswa, sedangkan method digunakan untuk menampilkan dan mengubah program studi. Kemudian dibuat tiga object mahasiswa dengan data yang berbeda.
-
-Ouput:
-![alt text](images/latihan1.png)
-
-### 2. Pengembangan Form
-
-Latihan ini mengembangkan class Form untuk membuat elemen input HTML secara dinamis, seperti text, password, textarea, select, radio, dan checkbox. Form juga diuji menggunakan metode POST, validasi, serta penampilan kembali data yang dikirimkan.
-
-Output 1:
-
-![alt text](images/latihan2-gambar1.png)
-
-Output 2:
-
-![alt text](images/latihan2-gambar2.png)
-
-### 3. Class Database
-
-Latihan ini membuat class Database menggunakan MySQLi untuk mengelola koneksi dan operasi database. Database latihan_oop dibuat dengan tabel users, kemudian dilakukan pengujian koneksi, membaca data, menambahkan data, dan menghapus data pengguna.
-
-Output 1:
-
-![alt text](images/latihan3-gambar1.png)
-
-Output 2:
-
-![alt text](images/latihan3-gambar2.png)
-
-### 4. Integrasi Class Form dan Database
-
-Pada tahap ini, class Form dan Database digabungkan untuk membangun aplikasi CRUD. Class Form digunakan untuk membuat form input, sedangkan class Database digunakan untuk mengelola koneksi dan penyimpanan data.
-
-Output:
-
-![alt text](images/create-database.png)
-
-![alt text](images/create-database.png)
-
-### 5. Integrasi Class Form dan Database
-
-Pada tahap ini, class Form dan Database digabungkan untuk membangun aplikasi CRUD. Class Form digunakan untuk membuat form input, sedangkan class Database digunakan untuk mengelola koneksi dan penyimpanan data.
-
-Output:
-
-![alt text](<images/daftar artikel.png>)
-
-![alt text](<images/tambah artikel.png>)
-
-![alt text](<images/daftar kategori.png>)
-
-![alt text](<images/tambah kategori.png>)
-
-### 6. Pengembangan Class
-
-Pengayaan ini membuat class Produk dengan property kode, nama, harga, dan stok. Class dilengkapi constructor serta method untuk mengubah harga, menambah stok, dan menampilkan informasi produk.
-
-Output:
-
-![alt text](<images/pengayaan a.png>)
-
-### 7. Form Dinamis
-
-Pengayaan ini membuat form artikel yang berisi judul, kategori, status, tag, dan isi artikel. Form dilengkapi validasi pada sisi server untuk memastikan data wajib diisi dan menampilkan pesan kesalahan apabila terdapat input yang tidak sesuai.
-
-Output:
-
-![alt text](<images/pengayaan b.png>)
-
-
 ---
 
-# Praktikum 11 - Autentikasi dan Manajemen Sesi PHP
+# Praktikum 12 — REST API, Fetch, dan Pengujian CRUD
 
-Fitur autentikasi ditambahkan ke project `tugas_integrasi` (Praktikum 10) tanpa mengubah konsep CRUD, class Form, class Database, template, dan routing whitelist.
+## 1. Deskripsi
 
-## Struktur Tambahan
+Pada Praktikum 12, aplikasi CRUD artikel dikembangkan menggunakan REST API berbasis PHP dan JavaScript Fetch. Pengembangan ini memungkinkan frontend mengambil dan mengirim data ke server dalam format JSON tanpa perlu memuat ulang halaman.
 
-```
-tugas_integrasi/
-├── index.php                 [DIUBAH] session_start, BASE_URL, route auth, protectedRoutes, adminRoutes
-├── class/
-│   ├── Database.php          [DIUBAH] + findUserByEmail, registerUser, getAllUsers
-│   └── Auth.php              [BARU]
-├── module/
-│   ├── auth/                 [BARU] register.php, login.php, logout.php
-│   ├── dashboard/index.php   [BARU]
-│   ├── profil/index.php      [BARU]
-│   └── admin/kelola.php      [BARU] khusus role admin
-└── template/
-    ├── header.php            [DIUBAH] BASE_URL + info user login
-    └── sidebar.php           [DIUBAH] menu sesuai status login/role
+Endpoint API dilengkapi autentikasi berbasis session. Pengunjung dapat melihat data artikel tanpa login, sedangkan operasi penambahan, perubahan, dan penghapusan data hanya dapat dilakukan oleh pengguna yang sudah login.
+
+## 2. Endpoint API
+
+**URL Endpoint:**
+
+```text
+http://localhost/lab10_php_oop/tugas_integrasi/api/artikel.php
 ```
 
-## Konfigurasi Database
-Edit `tugas_integrasi/config.php` (default: host `localhost`, user `root`, password kosong, database `lab10_modular`).
-Impor `tugas_integrasi/database.sql` melalui phpMyAdmin (sudah memuat tabel `users`).
+**Lokasi file:** `tugas_integrasi/api/artikel.php`  
+**Format data:** JSON (`application/json`).
 
-## Perubahan Skema Tabel `users`
-| Kolom | Tipe | Keterangan |
+### Daftar Method
+
+| Method | Fungsi | Autentikasi |
 |---|---|---|
-| id | INT, PK, AUTO_INCREMENT | |
-| nama | VARCHAR(100) | |
-| email | VARCHAR(150) | UNIQUE |
-| password_hash | VARCHAR(255) | hasil `password_hash()`, bukan password asli |
-| role | VARCHAR(20) | default `user` |
+| GET | Mengambil seluruh data artikel atau artikel berdasarkan ID | Tidak wajib |
+| POST | Menambahkan artikel baru | Wajib login |
+| PUT | Memperbarui data artikel | Wajib login |
+| PATCH | Memperbarui sebagian data artikel | Wajib login |
+| DELETE | Menghapus artikel berdasarkan ID | Wajib login |
 
-## Daftar Route
-| Route | Akses | Keterangan |
-|---|---|---|
-| artikel/index | Publik | Daftar artikel (tombol aksi hanya tampil jika login) |
-| artikel/tambah, ubah, hapus | Login | Dilindungi di router |
-| kategori/index | Publik | Daftar kategori |
-| kategori/tambah, ubah | Login | Dilindungi di router |
-| auth/register | Publik | Registrasi, role selalu `user` |
-| auth/login | Publik | Login, membuat session |
-| auth/logout | Publik | Menghapus session dan cookie |
-| dashboard/index | Login | Dashboard |
-| profil/index | Login | Nama, email, role dari session |
-| admin/kelola | Role admin | Daftar pengguna; role `user` mendapat 403 |
+### Contoh Request POST
 
-## Akun Uji (tanpa password asli)
-| Email | Role | Cara membuat |
-|---|---|---|
-| user@example.com | user | Registrasi lewat form |
-| admin@example.com | admin | Registrasi lewat form, lalu `UPDATE users SET role='admin' WHERE email='admin@example.com';` |
+```json
+{
+  "judul": "Judul Artikel",
+  "isi": "Isi artikel",
+  "status": "draft",
+  "kategori_id": null,
+  "tag": "API, testing"
+}
+```
 
-Password akun uji dibuat sendiri saat registrasi dan tidak dicantumkan di repository.
+### Contoh Request PATCH
 
-## Langkah Menjalankan
-1. Salin project ke `htdocs` (XAMPP) atau `www` (Laragon), misalnya `lab10_php_oop/`.
-2. Aktifkan Apache (dengan `mod_rewrite`) dan MySQL.
-3. Impor `tugas_integrasi/database.sql`.
-4. Pastikan `RewriteBase` di `tugas_integrasi/.htaccess` sesuai folder project.
-5. Buka `http://localhost/lab10_php_oop/tugas_integrasi/auth/register`.
+```json
+{
+  "id": 1,
+  "judul": "Artikel Diperbarui dengan PATCH"
+}
+```
 
-## Keamanan yang Diterapkan
-- `password_hash()` saat registrasi, `password_verify()` saat login.
-- Prepared statement untuk seluruh query berisi input.
-- `session_regenerate_id(true)` setelah login; logout menghapus session dan cookie.
-- Pemeriksaan akses di router (server-side), bukan hanya menyembunyikan menu.
-- Role dikunci `user` di `Database::registerUser()`, sehingga tidak bisa dipilih saat registrasi publik.
-- Output ditampilkan dengan `htmlspecialchars()`.
+### Contoh Response Berhasil
 
-## Screenshot
+```json
+{
+  "success": true,
+  "message": "Artikel berhasil ditambahkan.",
+  "data": {
+    "id": 2,
+    "judul": "Judul Artikel",
+    "status": "draft"
+  }
+}
+```
 
-## Struktur Direktori :
-![Struktur direktori](images/p11-struktur.png)
-## Registrasi :
-![Registrasi](images/p11-registrasi.png)
-## Hash password di database :
-![Hash password di database](images/p11-hash.png)
-## Login :
-![Login](images/p11-login.png)
-## Dashboard :
-![Dashboard](images/p11-dashboard.png)
-## Logout :
-![Logout](images/p11-logout.png)
-## Akses tanpa login :
-![Akses tanpa login](images/p11-tanpa-login.png)
-## Pengujian Role :
-![Pengujian role](images/p11-unrole.png)
-## Role Diubah : 
-![role diubah](images/p11-role.png)
-## Kelola Role :
-![kelola role](images/p11-kelola.png)
+## 3. HTTP Status dan Validasi
 
-## Kendala dan Solusi
-1. **Tabel `users` tidak ada di database project.** Tabel `users` dari Praktikum 10 berada di database `latihan_oop`, sedangkan `tugas_integrasi` memakai `lab10_modular`. Solusi: menambahkan tabel `users` (lengkap dengan `password_hash` dan `role`) ke `database.sql` project `tugas_integrasi`.
-2. **URL redirect dan link tertulis permanen (`/lab10_php_oop/tugas_integrasi/...`).** Jika nama folder berbeda, redirect login dan menu rusak. Solusi: mendefinisikan `BASE_URL` otomatis di `index.php` dari `SCRIPT_NAME`, lalu dipakai di semua link dan redirect.
-3. **Risiko "headers already sent".** Template `header.php` sudah menghasilkan HTML sebelum modul memanggil `header()` dan `session_regenerate_id()`. Solusi: `session_start()` di baris paling awal dan `ob_start()` di `index.php`.
+| Status | Keterangan |
+|---|---|
+| 200 | Request berhasil |
+| 201 | Data berhasil dibuat |
+| 400 | Format JSON tidak valid |
+| 401 | Pengguna belum login |
+| 404 | Data tidak ditemukan |
+| 422 | Input tidak memenuhi validasi |
+| 405 | Method tidak diizinkan |
+| 500 | Kesalahan server |
+
+Validasi yang diterapkan:
+
+- Judul dan isi artikel wajib diisi.
+- Judul maksimal 180 karakter.
+- Status hanya menerima `draft` atau `publikasi`.
+- Kategori harus menggunakan ID kategori yang valid.
+- Operasi perubahan data memerlukan autentikasi session.
+
+## 4. Implementasi JavaScript Fetch
+
+Frontend menggunakan JavaScript Fetch untuk mengambil data artikel melalui GET dan menambah artikel melalui POST. Halaman juga menangani beberapa kondisi, yaitu:
+
+- **Loading state:** ditampilkan ketika proses pengambilan data sedang berlangsung.
+- **Empty state:** ditampilkan ketika belum ada artikel.
+- **Error state:** ditampilkan ketika request gagal.
+- **Hasil request:** ditampilkan setelah proses pengambilan atau penambahan artikel selesai.
+
+Penambahan artikel dilakukan tanpa reload halaman sehingga data dapat langsung diperbarui pada tampilan.
+
+## 5. Dokumentasi Pengujian dan Screenshot
+
+Seluruh bukti pengujian Praktikum 12 disimpan di folder `images/`.
+
+### 5.1 Tampilan Frontend dan Empty State
+
+![Frontend dan Empty State](images/01-frontend-empty-state.png)
+
+Menampilkan halaman Demo API Artikel yang mengambil daftar artikel menggunakan JavaScript Fetch. Ketika belum terdapat data, halaman menampilkan informasi bahwa daftar artikel masih kosong.
+
+### 5.2 Pengujian GET melalui Network
+
+![Pengujian GET melalui Network](images/02-network-get.png)
+
+Menunjukkan request GET ke endpoint API melalui filter Fetch/XHR pada tab Network di Developer Tools. Bagian ini digunakan untuk memeriksa request, status HTTP, dan response JSON dari server.
+
+### 5.3 Pengujian POST Berhasil
+
+![Pengujian POST Berhasil](images/03-post-berhasil.png)
+
+Menunjukkan proses penambahan artikel menggunakan method POST. Data dikirim dalam format JSON dan berhasil disimpan tanpa reload halaman. Server memberikan response berhasil dengan status HTTP 201 Created.
+
+### 5.4 Pengujian POST Tanpa Login
+
+![Pengujian POST Tanpa Login](images/04-post-tanpa-login.png)
+
+Pengujian dilakukan menggunakan browser Incognito agar request tidak membawa session login. Server menolak operasi POST dan mengembalikan HTTP 401 Unauthorized dengan pesan bahwa pengguna harus login terlebih dahulu.
+
+### 5.5 Pengujian Validasi Input
+
+![Pengujian Validasi Input](images/05-validasi-input-422.png)
+
+Pengujian dilakukan dengan mengirimkan data artikel yang memiliki judul dan isi kosong. Server menolak input tersebut dengan HTTP 422 Unprocessable Entity karena tidak memenuhi validasi.
+
+### 5.6 Bukti Data Tersimpan di Database
+
+![Data Artikel di Database](images/06-data-database.png)
+
+Menampilkan data artikel yang berhasil disimpan pada database `lab10_modular`, tabel `artikel`. Pemeriksaan dilakukan melalui phpMyAdmin pada tab Browse/Jelajahi.
+
+### 5.7 Pengujian PUT
+
+![Pengujian PUT](images/07-pengujian-put.png)
+
+Menunjukkan pengujian method PUT untuk memperbarui data artikel berdasarkan ID. Request yang valid diproses server dan menghasilkan response HTTP 200 OK.
+
+### 5.8 Pengujian PATCH
+
+![Pengujian PATCH](images/08-pengujian-patch.png)
+
+Menunjukkan pengujian method PATCH untuk memperbarui sebagian data artikel tanpa mengirim ulang seluruh field. Pengujian menghasilkan response HTTP 200 OK.
+
+### 5.9 Pengujian DELETE
+
+![Pengujian DELETE](images/09-pengujian-delete.png)
+
+Menunjukkan pengujian method DELETE untuk menghapus artikel berdasarkan ID. Server memberikan response HTTP 200 OK apabila proses penghapusan berhasil.
+
+### 5.10 Verifikasi Data Setelah DELETE
+
+![Verifikasi Data Setelah DELETE](images/10-data-terhapus.png)
+
+Pemeriksaan ulang dilakukan melalui phpMyAdmin pada tabel `artikel`. Artikel dengan ID yang diuji sudah tidak muncul sehingga proses penghapusan berhasil diverifikasi.
+
+## 6. Cara Menjalankan Aplikasi
+
+1. Simpan project di folder `htdocs` XAMPP.
+2. Aktifkan Apache dan MySQL.
+3. Impor database `lab10_modular` beserta tabel yang dibutuhkan.
+4. Periksa konfigurasi koneksi database pada `tugas_integrasi/config.php`.
+5. Pastikan Apache mendukung `mod_rewrite`.
+6. Buka halaman Demo API melalui:
+
+   ```text
+   http://localhost/lab10_php_oop/tugas_integrasi/artikel/api
+   ```
+
+7. GET dapat diuji tanpa login.
+8. Untuk menguji POST, PUT, PATCH, dan DELETE, lakukan login menggunakan akun Praktikum 11.
+
+## 7. Kendala dan Langkah Debugging
+
+1. **Pengujian POST tanpa login:** Pengujian awal masih menggunakan browser yang memiliki session login. Pengujian diulang menggunakan Incognito agar request tidak membawa session dan server mengembalikan HTTP 401.
+2. **Memeriksa request Fetch:** Tab Network dibuka sebelum request dijalankan, kemudian filter Fetch/XHR dipilih untuk melihat request API.
+3. **Validasi input:** Pengujian dilakukan dengan mengirim judul dan isi artikel kosong sehingga server memberikan HTTP 422.
+4. **Memeriksa penyimpanan data:** Data diperiksa melalui phpMyAdmin pada database `lab10_modular`, tabel `artikel`.
+5. **Memastikan DELETE:** Setelah proses penghapusan, tabel artikel diperiksa kembali untuk memastikan data dengan ID terkait sudah tidak tersedia.
+
+## 8. Kesimpulan
+
+Praktikum 12 mengembangkan aplikasi CRUD artikel menggunakan REST API dan JavaScript Fetch. Endpoint mendukung method GET, POST, PUT, PATCH, dan DELETE dengan format pertukaran data JSON.
+
+Penerapan autentikasi session memastikan operasi perubahan data hanya dapat dilakukan oleh pengguna yang sudah login. Validasi input serta pengujian melalui Network dan phpMyAdmin digunakan untuk memeriksa bahwa proses API berjalan sesuai kebutuhan.

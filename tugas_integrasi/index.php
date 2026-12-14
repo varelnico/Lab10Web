@@ -32,6 +32,7 @@ $routes = [
     'dashboard/index' => __DIR__ . '/module/dashboard/index.php',
     'profil/index' => __DIR__ . '/module/profil/index.php',
     'admin/kelola' => __DIR__ . '/module/admin/kelola.php',
+    'artikel/api' => __DIR__ . '/module/artikel/api.php',
 ];
 
 // Route yang wajib login (diperiksa di server, bukan hanya menyembunyikan menu).
