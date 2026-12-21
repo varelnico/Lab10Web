@@ -1,16 +1,32 @@
 <?php
-$db = new Database();
-$articles = $db->all('SELECT a.id, a.judul, a.status, a.tag, k.nama AS kategori FROM artikel a LEFT JOIN kategori k ON k.id = a.kategori_id ORDER BY a.id DESC');
-function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
+$pageTitle = 'Daftar Artikel';
+$listApiUrl = BASE_URL . '/api/artikel-list.php';
 ?>
 <h2>Daftar Artikel</h2>
-<p>Kelola data artikel melalui operasi CRUD.</p>
-<?php if (Auth::check()): ?><a class="button" href="<?= BASE_URL ?>/artikel/tambah">+ Tambah Artikel</a><?php endif; ?>
-<table class="table"><thead><tr><th>Judul</th><th>Kategori</th><th>Status</th><th>Tag</th><th>Aksi</th></tr></thead><tbody>
-<?php if (!$articles): ?><tr><td colspan="5">Belum ada artikel.</td></tr><?php endif; ?>
-<?php foreach ($articles as $article): ?>
-<tr><td><?= e($article['judul']) ?></td><td><?= e($article['kategori'] ?? 'Tanpa kategori') ?></td><td><?= e($article['status']) ?></td><td><?= e($article['tag']) ?></td>
-<td><?php if (Auth::check()): ?><div class="actions"><a class="button secondary" href="<?= BASE_URL ?>/artikel/ubah?id=<?= (int)$article['id'] ?>">Ubah</a>
-<form method="post" action="<?= BASE_URL ?>/artikel/hapus" onsubmit="return confirm('Hapus artikel ini?')"><input type="hidden" name="id" value="<?= (int)$article['id'] ?>"><button class="danger" type="submit">Hapus</button></form></div><?php else: ?>-<?php endif; ?></td></tr>
-<?php endforeach; ?>
-</tbody></table>
+<p>Daftar artikel dengan pencarian langsung dan pagination tanpa reload halaman.</p>
+
+<div id="article-browser" data-api-url="<?= htmlspecialchars($listApiUrl, ENT_QUOTES, 'UTF-8') ?>">
+    <div class="article-toolbar">
+        <label for="article-keyword">Cari artikel</label>
+        <input
+            type="search"
+            id="article-keyword"
+            placeholder="Cari berdasarkan judul atau isi artikel..."
+            autocomplete="off"
+            maxlength="100"
+        >
+        <label for="article-per-page">Data per halaman</label>
+        <select id="article-per-page">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+        </select>
+    </div>
+
+    <p id="article-status" class="list-status" role="status" aria-live="polite">Memuat data...</p>
+    <div id="article-error" class="notice error" hidden></div>
+    <div id="article-list" aria-live="polite"></div>
+    <nav id="article-pagination" class="pagination" aria-label="Navigasi halaman"></nav>
+</div>
+
+<script src="<?= BASE_URL ?>/assets/js/artikel-list.js" defer></script>
